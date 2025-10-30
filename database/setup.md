@@ -7,9 +7,14 @@
    - **MAMP**: http://localhost:8888/phpMyAdmin
    - **XAMPP**: http://localhost/phpMyAdmin
 
-2. Click "Import" tab
-3. Choose file: `database/bookvibe.sql`
-4. Click "Go" to import
+2. **Important**: If `bookvibe` database already exists, delete it first:
+   - Click on `bookvibe` database (if it exists)
+   - Click "Operations" tab
+   - Click "Drop the database" and confirm
+
+3. Click "Import" tab
+4. Choose file: `database/bookvibe.sql`
+5. Click "Go" to import
 
 ### Method 2: Command Line (Advanced)
 ```bash
