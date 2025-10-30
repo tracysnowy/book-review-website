@@ -55,7 +55,7 @@
           break;                                                            
   }                                                                         
                                                                             
-  $db = 'book_review';                                                      
+  $db = 'bookvibe';                                                      
   $charset = 'utf8mb4';                                                     
   $dsn = "mysql:host=$host;port=$port;dbname=$db;charset=$charset";         
                                                                             
