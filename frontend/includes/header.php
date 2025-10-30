@@ -1,16 +1,32 @@
 <?php
-// Start session if not already started
+// Define app constant for config access if not already defined
+if (!defined('BOOKVIBE_APP')) {
+    define('BOOKVIBE_APP', true);
+}
+
+// Include config first (contains session configuration)
+if (!class_exists('Database')) {
+    require_once '../config/db.php';
+}
+
+// Start session if not already started (after config is loaded)
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
-// Include database config
-require_once '../config/db.php';
 
 // Check if user is logged in
 $isLoggedIn = isset($_SESSION['user_id']);
 $userName = $_SESSION['user_name'] ?? '';
 $userAvatar = $_SESSION['user_avatar'] ?? 'assets/images/profiles/default.jpg';
+
+// Check session timeout
+if ($isLoggedIn && isset($_SESSION['login_time']) && (time() - $_SESSION['login_time']) > SESSION_TIMEOUT) {
+    // Session expired
+    session_destroy();
+    $isLoggedIn = false;
+    $userName = '';
+    $userAvatar = 'assets/images/profiles/default.jpg';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -68,6 +84,8 @@ $userAvatar = $_SESSION['user_avatar'] ?? 'assets/images/profiles/default.jpg';
                             <li><a class="dropdown-item" href="browse.php?genre=fantasy">Fantasy</a></li>
                             <li><a class="dropdown-item" href="browse.php?genre=mystery">Mystery</a></li>
                             <li><a class="dropdown-item" href="browse.php?genre=non-fiction">Non-Fiction</a></li>
+                            <li><a class="dropdown-item" href="browse.php?genre=biography">Biography</a></li>
+                            <li><a class="dropdown-item" href="browse.php?genre=history">History</a></li>
                         </ul>
                     </li>
                     <?php if ($isLoggedIn): ?>
@@ -84,7 +102,7 @@ $userAvatar = $_SESSION['user_avatar'] ?? 'assets/images/profiles/default.jpg';
                 <form class="d-flex search-bar me-3" role="search">
                     <div class="input-group">
                         <input type="search" class="form-control form-control-custom" id="searchInput" 
-                               placeholder="Search books, authors..." aria-label="Search">
+                               placeholder="Search books, authors, genres..." aria-label="Search">
                         <button class="btn btn-primary-custom" type="button" id="searchButton">
                             <i class="fas fa-search"></i>
                         </button>
