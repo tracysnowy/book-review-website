@@ -2,7 +2,7 @@
 
 A comprehensive book discovery and review platform built with PHP and Bootstrap for our Advanced Website Development course.
 
-## 📚 Project Overview
+## Project Overview
 
 This is a collaborative academic project creating a modern book review website where users can:
 - Browse and discover books by genre
@@ -11,9 +11,9 @@ This is a collaborative academic project creating a modern book review website w
 - Track reading progress and goals
 - Engage with a community of book lovers
 
-## 🏗️ Current Status (Prototype Complete)
+## Current Status (Prototype Complete)
 
-### ✅ What's Been Implemented
+### What's Been Implemented
 
 **Frontend Pages (Complete):**
 - **Homepage** - Hero section with featured books, trending titles, genre categories
@@ -58,7 +58,7 @@ The project includes automatic XAMPP/MAMP detection in `config/db.php`:
 - **XAMPP**: Connects to `localhost:3306` with root/no password
 - **MAMP**: Connects to `localhost:8889` with root/root credentials
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 book-review-website/
@@ -99,7 +99,7 @@ book-review-website/
 - JavaScript interactivity
 - Asset organization and optimization
 
-## 🎯 Next Steps for Development
+## Next Steps for Development
 
 ### Phase 1: Database Integration
 - [ ] Import the provided database schema (`database/bookvibe.sql`)
@@ -128,7 +128,7 @@ book-review-website/
 - [ ] Mobile app considerations
 - [ ] Production deployment setup
 
-## 🔧 Development Notes
+## Development Notes
 
 ### For Tracy (Backend Development)
 - The frontend is fully built and ready for database integration
@@ -142,14 +142,14 @@ book-review-website/
 - Reviews table with: user_id, book_id, rating, review_text, created_at
 - Favorites table with: user_id, book_id relationship
 
-## 📱 Browser Testing
+## Browser Testing
 
 The prototype has been tested and works well on:
 - Desktop browsers (Chrome, Firefox, Safari, Edge)
 - Tablet devices (responsive design)
 - Mobile phones (Bootstrap mobile-first approach)
 
-## 🎓 Learning Outcomes
+## Learning Outcomes
 
 This project demonstrates:
 - Modern PHP web development practices
@@ -161,4 +161,4 @@ This project demonstrates:
 
 ---
 
-**Ready for database integration and backend functionality implementation!** 🚀
+**Ready for database integration and backend functionality implementation!** 
