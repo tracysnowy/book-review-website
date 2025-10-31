@@ -104,13 +104,13 @@ function timeAgo($datetime) {
             </div>
             <div class="col-lg-6 hero-books d-none d-lg-block">
                 <div class="position-relative">
-                    <!-- Decorative book images -->
-                    <img src="https://via.placeholder.com/200x300/ffffff/7C3AED?text=Featured+1" 
-                         class="hero-book" style="left: 50px; top: 20px; transform: rotate(-10deg);" alt="Book">
-                    <img src="https://via.placeholder.com/200x300/ffffff/5B21B6?text=Featured+2" 
-                         class="hero-book" style="left: 200px; top: 0; transform: rotate(5deg);" alt="Book">
-                    <img src="https://via.placeholder.com/200x300/ffffff/C4B5FD?text=Featured+3" 
-                         class="hero-book" style="left: 350px; top: 30px; transform: rotate(-8deg);" alt="Book">
+                    <!-- Featured book images -->
+                    <img src="assets/images/books/gatsby.jpg" 
+                         class="hero-book" style="left: 50px; top: 20px; transform: rotate(-10deg);" alt="The Great Gatsby">
+                    <img src="assets/images/books/atomic_habits.jpg" 
+                         class="hero-book" style="left: 200px; top: 0; transform: rotate(5deg);" alt="Atomic Habits">
+                    <img src="assets/images/books/1984.jpg" 
+                         class="hero-book" style="left: 350px; top: 30px; transform: rotate(-8deg);" alt="1984">
                 </div>
             </div>
         </div>
