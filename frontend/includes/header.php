@@ -99,11 +99,11 @@ if ($isLoggedIn && isset($_SESSION['login_time']) && (time() - $_SESSION['login_
                 </ul>
                 
                 <!-- Search Bar -->
-                <form class="d-flex search-bar me-3" role="search">
+                <form class="d-flex search-bar me-3" role="search" action="browse.php" method="get">
                     <div class="input-group">
-                        <input type="search" class="form-control form-control-custom" id="searchInput" 
+                        <input type="search" class="form-control form-control-custom" id="searchInput" name="search"
                                placeholder="Search books, authors, genres..." aria-label="Search">
-                        <button class="btn btn-primary-custom" type="button" id="searchButton">
+                        <button class="btn btn-primary-custom" type="submit" id="searchButton">
                             <i class="fas fa-search"></i>
                         </button>
                     </div>
