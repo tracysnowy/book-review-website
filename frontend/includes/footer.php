@@ -28,7 +28,7 @@
                 <div class="col-lg-3 col-md-6 mb-4">
                     <h5>Community</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#">Reviews</a></li>
+                        <li><a href="reviews.php">Reviews</a></li>
                         <li><a href="#">Book Clubs</a></li>
                         <li><a href="#">Author Interviews</a></li>
                         <li><a href="#">Reading Challenges</a></li>

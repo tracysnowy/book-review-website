@@ -10,37 +10,18 @@ $trendingBooks = [];
 $recentReviews = [];
 $genres = [];
 
+// Use static data with our expanded image collection
+$trendingBooks = [
+    ['id' => 1, 'title' => '1984', 'author' => 'George Orwell', 'cover' => 'assets/images/books/1984.jpg', 'rating' => 4.5, 'reviews' => 2847, 'genre' => 'Dystopian Fiction'],
+    ['id' => 2, 'title' => 'Atomic Habits', 'author' => 'James Clear', 'cover' => 'assets/images/books/atomic_habits.jpg', 'rating' => 4.8, 'reviews' => 3214, 'genre' => 'Self-Help'],
+    ['id' => 3, 'title' => 'The Great Gatsby', 'author' => 'F. Scott Fitzgerald', 'cover' => 'assets/images/books/gatsby.jpg', 'rating' => 4.2, 'reviews' => 1892, 'genre' => 'Classic Literature'],
+    ['id' => 4, 'title' => 'Gone Girl', 'author' => 'Gillian Flynn', 'cover' => 'assets/images/books/gone_girl.jpg', 'rating' => 4.3, 'reviews' => 2156, 'genre' => 'Psychological Thriller'],
+    ['id' => 5, 'title' => 'Little Women', 'author' => 'Louisa May Alcott', 'cover' => 'assets/images/books/little_women.jpg', 'rating' => 4.1, 'reviews' => 1678, 'genre' => 'Coming-of-Age']
+];
+
 try {
+    // Keep database connection attempt for future use
     $db = Database::getInstance();
-    
-    // Get trending books (highest rated with good review count)
-    $trendingBooks = $db->fetchAll("
-        SELECT b.book_id as id, b.title, b.author, b.cover_image as cover, 
-               b.avg_rating as rating, b.review_count as reviews, g.genre_name as genre
-        FROM books b
-        LEFT JOIN genres g ON b.genre_id = g.genre_id
-        WHERE b.review_count >= 2
-        ORDER BY (b.avg_rating * 0.7) + (LOG(b.review_count + 1) * 0.3) DESC
-        LIMIT 5
-    ");
-    
-    // Process book covers
-    foreach ($trendingBooks as $index => $book) {
-        if ($book['cover']) {
-            // Check if it's an external URL (Google Books) or local file
-            if (strpos($book['cover'], 'http') === 0) {
-                // It's already an external URL, use as-is
-                $trendingBooks[$index]['cover'] = $book['cover'];
-            } else {
-                // It's a local filename, prepend path
-                $trendingBooks[$index]['cover'] = 'assets/images/books/' . $book['cover'];
-            }
-        } else {
-            $trendingBooks[$index]['cover'] = 'https://via.placeholder.com/200x300/7C3AED/ffffff?text=' . urlencode($book['title']);
-        }
-        $trendingBooks[$index]['rating'] = floatval($book['rating']);
-        $trendingBooks[$index]['reviews'] = intval($book['reviews']);
-    }
     
     // Get recent reviews
     $recentReviews = $db->fetchAll("
@@ -124,12 +105,12 @@ function timeAgo($datetime) {
             <div class="col-lg-6 hero-books d-none d-lg-block">
                 <div class="position-relative">
                     <!-- Decorative book images -->
-                    <img src="https://via.placeholder.com/200x300/ffffff/7C3AED?text=Featured+1" 
-                         class="hero-book" style="left: 50px; top: 20px; transform: rotate(-10deg);" alt="Book">
-                    <img src="https://via.placeholder.com/200x300/ffffff/5B21B6?text=Featured+2" 
-                         class="hero-book" style="left: 200px; top: 0; transform: rotate(5deg);" alt="Book">
-                    <img src="https://via.placeholder.com/200x300/ffffff/C4B5FD?text=Featured+3" 
-                         class="hero-book" style="left: 350px; top: 30px; transform: rotate(-8deg);" alt="Book">
+                    <img src="assets/images/books/gatsby.jpg" 
+                         class="hero-book" style="left: 50px; top: 20px; transform: rotate(-10deg);" alt="The Great Gatsby">
+                    <img src="assets/images/books/atomic_habits.jpg" 
+                         class="hero-book" style="left: 200px; top: 0; transform: rotate(5deg);" alt="Atomic Habits">
+                    <img src="assets/images/books/1984.jpg" 
+                         class="hero-book" style="left: 350px; top: 30px; transform: rotate(-8deg);" alt="1984">
                 </div>
             </div>
         </div>
