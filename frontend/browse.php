@@ -1,11 +1,32 @@
 <?php 
-// Define app constant for config access
+/**
+ * Book Browse Page - Main catalog for discovering books
+ * 
+ * This page allows users to browse all books with filtering options.
+ * Features include genre filtering, search functionality, and view toggles.
+ * I learned a lot about creating dynamic filters and responsive grids here!
+ * 
+ * Key Features:
+ * - Genre-based filtering sidebar
+ * - Search functionality for books and authors
+ * - Grid/List view toggle for different browsing preferences
+ * - Sorting options (rating, reviews, alphabetical)
+ * - Responsive design that works on all devices
+ */
+
+// Security constant to prevent direct file access
+// This is a good practice I learned to implement on all pages
 define('BOOK_REVIEW_APP', true);
 
+// Set page title for browser tab and SEO
 $pageTitle = 'Browse Books - Book Review Website';
+
+// Include header with navigation - keeps code DRY (Don't Repeat Yourself)
 include 'includes/header.php';
 
-// Static book data using all available images
+// Static book data array for our prototype
+// In production, this would come from a database query
+// I organized each book as an associative array with all needed properties
 $sampleBooks = [
     ['id' => 1, 'title' => '1984', 'author' => 'George Orwell', 'cover' => '1984.jpg', 'rating' => 4.5, 'reviews' => 2847, 'genre' => 'Dystopian Fiction', 'year' => 1949],
     ['id' => 2, 'title' => 'Atomic Habits', 'author' => 'James Clear', 'cover' => 'atomic_habits.jpg', 'rating' => 4.8, 'reviews' => 3214, 'genre' => 'Self-Help', 'year' => 2018],
@@ -21,7 +42,9 @@ $sampleBooks = [
     ['id' => 12, 'title' => 'The Alchemist', 'author' => 'Paulo Coelho', 'cover' => 'google_mSwvswEACAAJ.jpg', 'rating' => 4.4, 'reviews' => 6789, 'genre' => 'Philosophical Fiction', 'year' => 1988]
 ];
 
-// Static genre data
+// Genre data with book counts for the sidebar filter
+// Each genre has an ID for URL parameters and a count for display
+// Learned to use URL-friendly IDs (lowercase with hyphens)
 $genres = [
     ['genre_name' => 'All Books', 'genre_id' => '', 'book_count' => 12],
     ['genre_name' => 'Classic Literature', 'genre_id' => 'classic-literature', 'book_count' => 2],
@@ -36,27 +59,38 @@ $genres = [
     ['genre_name' => 'Philosophical Fiction', 'genre_id' => 'philosophical-fiction', 'book_count' => 1]
 ];
 
-// Get filter parameters (static filtering for visual demonstration)
-$selectedGenre = $_GET['genre'] ?? '';
-$searchQuery = $_GET['search'] ?? '';
-$sortBy = $_GET['sort'] ?? 'popular';
+// Get filter parameters from URL using GET method
+// The ?? operator (null coalescing) provides default values if parameters aren't set
+// This is cleaner than using isset() checks - really handy PHP 7+ feature!
+$selectedGenre = $_GET['genre'] ?? '';     // Currently selected genre filter
+$searchQuery = $_GET['search'] ?? '';      // Search term from search bar
+$sortBy = $_GET['sort'] ?? 'popular';      // Sort preference (default to popular)
 
-// Process book covers to use correct paths
+// Process book cover paths to include full directory path
+// This loop adds the directory path to each book cover filename
+// Using & reference would be more efficient but this way is clearer for learning
 foreach ($sampleBooks as $index => $book) {
     $sampleBooks[$index]['cover'] = 'assets/images/books/' . $book['cover'];
 }
 
-// Filter books by genre if selected
+// Filter books by genre if user selected one
+// array_filter() is perfect for this - it keeps only books matching our condition
+// The 'use' keyword lets the anonymous function access $selectedGenre from outside scope
 $filteredBooks = $sampleBooks;
 if ($selectedGenre && $selectedGenre !== 'all') {
     $filteredBooks = array_filter($sampleBooks, function($book) use ($selectedGenre) {
+        // Convert genre name to URL-friendly format and compare
         return strtolower(str_replace(' ', '-', $book['genre'])) === $selectedGenre;
     });
 }
 
-// Filter by search query if provided
+// Apply search filter if user entered a search term
+// stripos() does case-insensitive search - perfect for user searches
+// We check both title and author fields for matches
 if ($searchQuery) {
     $filteredBooks = array_filter($filteredBooks, function($book) use ($searchQuery) {
+        // Return true if search term is found in either title or author
+        // stripos returns false if not found, so we check !== false
         return stripos($book['title'], $searchQuery) !== false || 
                stripos($book['author'], $searchQuery) !== false;
     });

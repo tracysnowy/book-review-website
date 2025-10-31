@@ -1,16 +1,39 @@
 <?php 
-// Define app constant for config access
+/**
+ * Homepage for Book Review Website
+ * 
+ * This is the main landing page that welcomes visitors and showcases
+ * trending books, recent reviews, and genre categories.
+ * I learned to organize the page into logical sections for better UX.
+ * 
+ * PHP Concepts Used:
+ * - Arrays for storing book data
+ * - Include statements for reusable components
+ * - Try-catch blocks for error handling
+ * - Foreach loops for dynamic content display
+ */
+
+// Define application constant - this helps prevent direct file access
+// Really useful security practice I picked up from PHP tutorials!
 define('BOOKVIBE_APP', true);
 
+// Set the page title for SEO and browser tab display
 $pageTitle = 'BookVibe - Discover Your Next Great Read';
+
+// Include the header file which contains navigation and HTML head
+// Learned that separating headers/footers makes maintenance so much easier
 include 'includes/header.php';
 
-// Initialize data arrays
+// Initialize empty arrays to store our data
+// Good practice to declare variables before using them
 $trendingBooks = [];
 $recentReviews = [];
 $genres = [];
 
-// Use static data with our expanded image collection
+// Static book data for prototype demonstration
+// Using associative arrays to structure book information
+// Found this format really helpful for organizing related data
+// Will eventually pull this from database once we set it up
 $trendingBooks = [
     ['id' => 1, 'title' => '1984', 'author' => 'George Orwell', 'cover' => 'assets/images/books/1984.jpg', 'rating' => 4.5, 'reviews' => 2847, 'genre' => 'Dystopian Fiction'],
     ['id' => 2, 'title' => 'Atomic Habits', 'author' => 'James Clear', 'cover' => 'assets/images/books/atomic_habits.jpg', 'rating' => 4.8, 'reviews' => 3214, 'genre' => 'Self-Help'],
@@ -19,8 +42,12 @@ $trendingBooks = [
     ['id' => 5, 'title' => 'Little Women', 'author' => 'Louisa May Alcott', 'cover' => 'assets/images/books/little_women.jpg', 'rating' => 4.1, 'reviews' => 1678, 'genre' => 'Coming-of-Age']
 ];
 
+// Try-catch block for database operations
+// This prevents the whole page from breaking if database isn't available
+// Really important for graceful error handling!
 try {
-    // Keep database connection attempt for future use
+    // Attempting to get database instance using singleton pattern
+    // Learned about singleton pattern - ensures only one database connection
     $db = Database::getInstance();
     
     // Get recent reviews
@@ -73,10 +100,19 @@ try {
     ];
 }
 
-// Time ago function
+/**
+ * Helper function to convert timestamps to human-readable format
+ * This creates those nice "2 hours ago" type messages
+ * Learned this pattern from Stack Overflow - super useful!
+ * 
+ * @param string $datetime The datetime string to convert
+ * @return string Human-readable time difference
+ */
 function timeAgo($datetime) {
+    // Calculate the time difference in seconds
     $time = time() - strtotime($datetime);
     
+    // Return appropriate string based on time difference
     if ($time < 60) return 'just now';
     if ($time < 3600) return floor($time/60) . ' minutes ago';
     if ($time < 86400) return floor($time/3600) . ' hours ago';
@@ -84,7 +120,9 @@ function timeAgo($datetime) {
 }
 ?>
 
-<!-- Hero Section -->
+<!-- ==================== HTML SECTION STARTS HERE ==================== -->
+<!-- Hero Section - The main banner that greets visitors -->
+<!-- Using Bootstrap's grid system for responsive layout -->
 <section class="hero-section">
     <div class="container">
         <div class="row align-items-center">

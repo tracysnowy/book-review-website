@@ -1,11 +1,33 @@
 <?php 
-// Define app constant for config access
+/**
+ * User Account Dashboard - Profile Management and Reading Statistics
+ * 
+ * Comprehensive user profile page with reading progress tracking.
+ * This was a great learning experience for building user dashboards!
+ * I learned about tabbed interfaces and progress visualization.
+ * 
+ * Dashboard Features:
+ * - User profile with avatar and bio
+ * - Reading statistics and progress tracking
+ * - Goal setting and achievement monitoring
+ * - Account settings and preferences
+ * - Privacy controls and notification settings
+ * - Password change functionality
+ * - Recent activity timeline
+ */
+
+// Application security constant
 define('BOOK_REVIEW_APP', true);
 
+// Set page title for account section
 $pageTitle = 'My Account - Book Review Website';
+
+// Include navigation header
 include 'includes/header.php';
 
-// Static user data for demonstration
+// Static user profile data for demonstration
+// In production, this would fetch from user database table
+// I structured this with all the typical profile fields
 $user = [
     'id' => 1,
     'full_name' => 'Demo User',
@@ -21,7 +43,9 @@ $user = [
     'avg_rating_given' => 4.2
 ];
 
-// Static reading stats
+// Reading statistics for dashboard display
+// These metrics help users track their reading progress
+// Great for gamification and user engagement!
 $readingStats = [
     'books_read_this_year' => 24,
     'pages_read_this_year' => 7842,
@@ -30,8 +54,10 @@ $readingStats = [
     'reading_streak' => 15
 ];
 
-// Check if user is logged in (simulate login for demo)
-$isLoggedIn = isset($_SESSION['user_id']) || true; // Set to true for demo purposes
+// Authentication check - account pages require login
+// Demo mode always shows logged-in state for development
+// Production would validate actual session authentication
+$isLoggedIn = isset($_SESSION['user_id']) || true; // Demo: always authenticated
 ?>
 
 <div class="container my-5">

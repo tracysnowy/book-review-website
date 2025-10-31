@@ -1,14 +1,35 @@
 <?php 
-// Define app constant for config access
+/**
+ * Individual Book Detail Page
+ * 
+ * Displays comprehensive information about a single book including:
+ * cover image, description, ratings breakdown, and user reviews.
+ * This page really helped me understand URL parameters and data display.
+ * 
+ * Features Implemented:
+ * - Book information display with cover and metadata
+ * - Star rating system with visual breakdown
+ * - User reviews section with avatars and timestamps
+ * - Add to favorites functionality
+ * - Review submission modal (for logged-in users)
+ * - Breadcrumb navigation for better UX
+ */
+
+// Security constant - prevents direct file access
 define('BOOK_REVIEW_APP', true);
 
-// Include header
+// Include the header component with navigation
 include 'includes/header.php';
 
-// Get book ID from URL
+// Get book ID from URL parameter, default to 1 if not provided
+// intval() converts to integer for security - prevents SQL injection!
+// The ternary operator (? :) is a compact if-else statement
 $bookId = isset($_GET['id']) ? intval($_GET['id']) : 1;
 
-// Static book data using existing images
+// Static book data array - simulating database records
+// Each book has comprehensive information including description
+// In production, we'd fetch this specific book from the database
+// I structured this as ID-keyed array for easy lookup
 $books = [
     1 => ['id' => 1, 'title' => '1984', 'author' => 'George Orwell', 'cover' => '1984.jpg', 'rating' => 4.5, 'reviews' => 2847, 'genre' => 'Dystopian Fiction', 'year' => 1949, 'pages' => 328, 'isbn' => '978-0-452-28423-4', 'publisher' => 'Penguin Classics', 'description' => 'A dystopian social science fiction novel that follows the life of Winston Smith, a low-ranking member of "the Party", who is frustrated by the omnipresent eyes of the party, and its ominous ruler Big Brother. Winston Smith works in the Ministry of Truth where he rewrites historical records to conform to the state\'s ever-changing version of history.'],
     2 => ['id' => 2, 'title' => 'Atomic Habits', 'author' => 'James Clear', 'cover' => 'atomic_habits.jpg', 'rating' => 4.8, 'reviews' => 3214, 'genre' => 'Self-Help', 'year' => 2018, 'pages' => 320, 'isbn' => '978-0-7352-1129-2', 'publisher' => 'Avery', 'description' => 'An Easy & Proven Way to Build Good Habits & Break Bad Ones. No matter your goals, Atomic Habits offers a proven framework for improving--every day. James Clear, one of the world\'s leading experts on habit formation, reveals practical strategies that will teach you exactly how to form good habits, break bad ones, and master the tiny behaviors that lead to remarkable results.'],
@@ -17,20 +38,29 @@ $books = [
     5 => ['id' => 5, 'title' => 'Little Women', 'author' => 'Louisa May Alcott', 'cover' => 'little_women.jpg', 'rating' => 4.1, 'reviews' => 1678, 'genre' => 'Coming-of-Age', 'year' => 1868, 'pages' => 449, 'isbn' => '978-0-14-143960-1', 'publisher' => 'Penguin Classics', 'description' => 'Four sisters--Meg, Jo, Beth, and Amy March--detail their lives growing up during the Civil War. Despite harsh times, they cling to optimism, often finding themselves getting into trouble and learning the hard way. Their father is away at war, and they rely on their mother, fondly dubbed Marmee, to raise them.']
 ];
 
-// Get book or default to first book
+// Get the requested book from our array, fallback to book 1 if ID doesn't exist
+// The ?? (null coalescing) operator is great for providing defaults
 $book = $books[$bookId] ?? $books[1];
+
+// Add the full path to the book cover image
 $book['cover'] = 'assets/images/books/' . $book['cover'];
 
-// Static reviews data
+// Sample review data to populate the reviews section
+// Each review includes user info, rating, and timestamp
+// Learned to structure review data similar to social media comments
 $reviews = [
     ['user_name' => 'Sarah Johnson', 'avatar' => 'https://via.placeholder.com/50', 'rating' => 5, 'date' => '2 days ago', 'review_text' => 'Absolutely mind-blowing! This book changed my perspective completely. The writing is brilliant and the story stays with you long after you finish reading.'],
     ['user_name' => 'Mike Chen', 'avatar' => 'https://via.placeholder.com/50', 'rating' => 4, 'date' => '1 week ago', 'review_text' => 'Really enjoyed this one. Great character development and an engaging plot. Would definitely recommend to others.'],
     ['user_name' => 'Emma Wilson', 'avatar' => 'https://via.placeholder.com/50', 'rating' => 5, 'date' => '2 weeks ago', 'review_text' => 'One of my all-time favorites! The author has such a unique voice and the themes are so relevant to today\'s world.']
 ];
 
-// Static ratings breakdown
+// Ratings breakdown showing percentage for each star rating
+// This creates the nice visual bar chart of rating distribution
+// Key is star count (5-1), value is percentage of total reviews
 $ratingsBreakdown = [5 => 45, 4 => 30, 3 => 15, 2 => 7, 1 => 3];
 
+// Set page title dynamically based on the book being viewed
+// htmlspecialchars() prevents XSS attacks - important security measure!
 $pageTitle = htmlspecialchars($book['title']) . ' - Book Review Website';
 ?>
 

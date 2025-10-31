@@ -1,19 +1,43 @@
 <?php 
-// Define app constant for config access
+/**
+ * User Favorites Page - Personal Book Collection
+ * 
+ * This page displays a user's saved favorite books with management features.
+ * I learned about user-specific content and collection management here.
+ * Features interactive elements like search, filtering, and view toggles.
+ * 
+ * Key Features:
+ * - Personal favorites collection display
+ * - Search within favorites functionality
+ * - Genre filtering for organization
+ * - Reading statistics dashboard
+ * - Grid/List view options
+ * - Remove from favorites functionality
+ * - Reading status tracking (Want to Read, Currently Reading, Read)
+ */
+
+// Security constant for file access protection
 define('BOOK_REVIEW_APP', true);
 
+// Set page title for this user-specific page
 $pageTitle = 'My Favorites - Book Review Website';
+
+// Include header component
 include 'includes/header.php';
 
-// Static favorites data using existing images
+// Static favorites data for prototype demonstration
+// In production, this would query user-specific favorites from database
+// I included date_added to show when each book was favorited
 $favoriteBooks = [
     ['id' => 1, 'title' => '1984', 'author' => 'George Orwell', 'cover' => 'assets/images/books/1984.jpg', 'rating' => 4.5, 'reviews' => 2847, 'genre' => 'Dystopian Fiction', 'date_added' => 'October 15, 2024'],
     ['id' => 3, 'title' => 'The Great Gatsby', 'author' => 'F. Scott Fitzgerald', 'cover' => 'assets/images/books/gatsby.jpg', 'rating' => 4.2, 'reviews' => 1892, 'genre' => 'Classic Literature', 'date_added' => 'October 12, 2024'],
     ['id' => 2, 'title' => 'Atomic Habits', 'author' => 'James Clear', 'cover' => 'assets/images/books/atomic_habits.jpg', 'rating' => 4.8, 'reviews' => 3214, 'genre' => 'Self-Help', 'date_added' => 'October 8, 2024']
 ];
 
-// Check if user is logged in (simulate login for demo)
-$isLoggedIn = isset($_SESSION['user_id']) || true; // Set to true for demo purposes
+// Check authentication status - favorites require login
+// For demo purposes, we're simulating a logged-in user
+// In production, this would check actual session data
+$isLoggedIn = isset($_SESSION['user_id']) || true; // Demo mode - always logged in
 ?>
 
 <div class="container my-5">

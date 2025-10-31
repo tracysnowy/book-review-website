@@ -1,11 +1,34 @@
 <?php 
-// Define app constant for config access
+/**
+ * User Reviews Management Page - Personal Review Collection
+ * 
+ * Allows users to view, edit, and manage all their book reviews.
+ * This page taught me about content management and user-generated content.
+ * Really enjoyed implementing the filtering and search functionality!
+ * 
+ * Management Features:
+ * - View all user's reviews with book covers
+ * - Search through personal reviews
+ * - Filter by rating, visibility, and genre
+ * - Edit existing reviews with modal interface
+ * - Toggle review visibility (public/private)
+ * - Delete reviews with confirmation
+ * - Sort by date, rating, or popularity
+ * - Review statistics dashboard
+ */
+
+// Security constant for protected access
 define('BOOK_REVIEW_APP', true);
 
+// Page title for review management section
 $pageTitle = 'My Reviews - Book Review Website';
+
+// Include site header and navigation
 include 'includes/header.php';
 
-// Static reviews data
+// Static review data for user's personal collection
+// In production, this would query reviews table filtered by user_id
+// I included all the metadata needed for review management
 $myReviews = [
     [
         'id' => 1,
@@ -61,14 +84,18 @@ $myReviews = [
     ]
 ];
 
-// Check if user is logged in (simulate login for demo)
-$isLoggedIn = isset($_SESSION['user_id']) || true; // Set to true for demo purposes
+// Authentication requirement - reviews are user-specific content
+// Demo mode simulates logged-in user for development testing
+// Real implementation would enforce login requirement
+$isLoggedIn = isset($_SESSION['user_id']) || true; // Demo: simulate authentication
 
-// Calculate stats
-$totalReviews = count($myReviews);
-$publicReviews = count(array_filter($myReviews, fn($r) => $r['is_public']));
-$totalLikes = array_sum(array_column($myReviews, 'likes'));
-$avgRating = $totalReviews > 0 ? array_sum(array_column($myReviews, 'rating')) / $totalReviews : 0;
+// Calculate review statistics for the dashboard display
+// These provide quick insights into the user's reviewing activity
+// I used array functions for efficient calculation
+$totalReviews = count($myReviews);                                           // Total number of reviews
+$publicReviews = count(array_filter($myReviews, fn($r) => $r['is_public'])); // Count public reviews using arrow function
+$totalLikes = array_sum(array_column($myReviews, 'likes'));                  // Sum all likes across reviews
+$avgRating = $totalReviews > 0 ? array_sum(array_column($myReviews, 'rating')) / $totalReviews : 0; // Calculate average rating given
 ?>
 
 <div class="container my-5">
