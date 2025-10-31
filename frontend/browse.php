@@ -5,27 +5,35 @@ define('BOOK_REVIEW_APP', true);
 $pageTitle = 'Browse Books - Book Review Website';
 include 'includes/header.php';
 
-// Static book data using existing images
+// Static book data using all available images
 $sampleBooks = [
     ['id' => 1, 'title' => '1984', 'author' => 'George Orwell', 'cover' => '1984.jpg', 'rating' => 4.5, 'reviews' => 2847, 'genre' => 'Dystopian Fiction', 'year' => 1949],
     ['id' => 2, 'title' => 'Atomic Habits', 'author' => 'James Clear', 'cover' => 'atomic_habits.jpg', 'rating' => 4.8, 'reviews' => 3214, 'genre' => 'Self-Help', 'year' => 2018],
     ['id' => 3, 'title' => 'The Great Gatsby', 'author' => 'F. Scott Fitzgerald', 'cover' => 'gatsby.jpg', 'rating' => 4.2, 'reviews' => 1892, 'genre' => 'Classic Literature', 'year' => 1925],
     ['id' => 4, 'title' => 'Gone Girl', 'author' => 'Gillian Flynn', 'cover' => 'gone_girl.jpg', 'rating' => 4.3, 'reviews' => 2156, 'genre' => 'Psychological Thriller', 'year' => 2012],
     ['id' => 5, 'title' => 'Little Women', 'author' => 'Louisa May Alcott', 'cover' => 'little_women.jpg', 'rating' => 4.1, 'reviews' => 1678, 'genre' => 'Coming-of-Age', 'year' => 1868],
-    // Duplicate books to fill grid for demonstration
-    ['id' => 6, 'title' => '1984', 'author' => 'George Orwell', 'cover' => '1984.jpg', 'rating' => 4.5, 'reviews' => 2847, 'genre' => 'Dystopian Fiction', 'year' => 1949],
-    ['id' => 7, 'title' => 'Atomic Habits', 'author' => 'James Clear', 'cover' => 'atomic_habits.jpg', 'rating' => 4.8, 'reviews' => 3214, 'genre' => 'Self-Help', 'year' => 2018],
-    ['id' => 8, 'title' => 'The Great Gatsby', 'author' => 'F. Scott Fitzgerald', 'cover' => 'gatsby.jpg', 'rating' => 4.2, 'reviews' => 1892, 'genre' => 'Classic Literature', 'year' => 1925]
+    ['id' => 6, 'title' => 'The Midnight Library', 'author' => 'Matt Haig', 'cover' => 'google_YL_aEAAAQBAJ.jpg', 'rating' => 4.4, 'reviews' => 3456, 'genre' => 'Fantasy Fiction', 'year' => 2020],
+    ['id' => 7, 'title' => 'Pride and Prejudice', 'author' => 'Jane Austen', 'cover' => 'google_s1gVAAAAYAAJ.jpg', 'rating' => 4.6, 'reviews' => 4123, 'genre' => 'Classic Literature', 'year' => 1813],
+    ['id' => 8, 'title' => 'The Seven Husbands', 'author' => 'Taylor Jenkins Reid', 'cover' => 'google_bXp2EQAAQBAJ.jpg', 'rating' => 4.7, 'reviews' => 2987, 'genre' => 'Historical Fiction', 'year' => 2017],
+    ['id' => 9, 'title' => 'Where the Crawdads Sing', 'author' => 'Delia Owens', 'cover' => 'google_iICQDwAAQBAJ.jpg', 'rating' => 4.5, 'reviews' => 5621, 'genre' => 'Mystery', 'year' => 2018],
+    ['id' => 10, 'title' => 'The Silent Patient', 'author' => 'Alex Michaelides', 'cover' => 'google_GWorEAAAQBAJ.jpg', 'rating' => 4.3, 'reviews' => 3892, 'genre' => 'Psychological Thriller', 'year' => 2019],
+    ['id' => 11, 'title' => 'Educated', 'author' => 'Tara Westover', 'cover' => 'google_QABREQAAQBAJ.jpg', 'rating' => 4.6, 'reviews' => 4567, 'genre' => 'Memoir', 'year' => 2018],
+    ['id' => 12, 'title' => 'The Alchemist', 'author' => 'Paulo Coelho', 'cover' => 'google_mSwvswEACAAJ.jpg', 'rating' => 4.4, 'reviews' => 6789, 'genre' => 'Philosophical Fiction', 'year' => 1988]
 ];
 
 // Static genre data
 $genres = [
-    ['genre_name' => 'All Books', 'genre_id' => '', 'book_count' => 8],
-    ['genre_name' => 'Classic Literature', 'genre_id' => 'classic', 'book_count' => 2],
+    ['genre_name' => 'All Books', 'genre_id' => '', 'book_count' => 12],
+    ['genre_name' => 'Classic Literature', 'genre_id' => 'classic-literature', 'book_count' => 2],
     ['genre_name' => 'Self-Help', 'genre_id' => 'self-help', 'book_count' => 1],
-    ['genre_name' => 'Dystopian Fiction', 'genre_id' => 'dystopian', 'book_count' => 2],
-    ['genre_name' => 'Psychological Thriller', 'genre_id' => 'thriller', 'book_count' => 1],
-    ['genre_name' => 'Coming-of-Age', 'genre_id' => 'coming-age', 'book_count' => 1]
+    ['genre_name' => 'Dystopian Fiction', 'genre_id' => 'dystopian-fiction', 'book_count' => 1],
+    ['genre_name' => 'Psychological Thriller', 'genre_id' => 'psychological-thriller', 'book_count' => 2],
+    ['genre_name' => 'Coming-of-Age', 'genre_id' => 'coming-of-age', 'book_count' => 1],
+    ['genre_name' => 'Fantasy Fiction', 'genre_id' => 'fantasy-fiction', 'book_count' => 1],
+    ['genre_name' => 'Historical Fiction', 'genre_id' => 'historical-fiction', 'book_count' => 1],
+    ['genre_name' => 'Mystery', 'genre_id' => 'mystery', 'book_count' => 1],
+    ['genre_name' => 'Memoir', 'genre_id' => 'memoir', 'book_count' => 1],
+    ['genre_name' => 'Philosophical Fiction', 'genre_id' => 'philosophical-fiction', 'book_count' => 1]
 ];
 
 // Get filter parameters (static filtering for visual demonstration)
